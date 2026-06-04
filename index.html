@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Can Do It!</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f0f4ff 0%, #fce4ff 100%);
+      font-family: 'Segoe UI', sans-serif;
+      gap: 24px;
+      padding: 32px 16px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #4a3f8a;
+      letter-spacing: 1px;
+    }
+
+    #upload-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #upload-label {
+      cursor: pointer;
+      padding: 12px 28px;
+      background: #6c5ce7;
+      color: #fff;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.2s;
+      user-select: none;
+    }
+    #upload-label:hover { background: #5a4bd1; }
+
+    #file-input { display: none; }
+
+    #photo-wrap {
+      position: relative;
+      display: none;
+      cursor: pointer;
+      width: 260px;
+    }
+
+    #face-photo {
+      width: 260px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #6c5ce7;
+      box-shadow: 0 8px 32px rgba(108,92,231,0.25);
+      display: block;
+      transition: transform 0.15s;
+    }
+    #photo-wrap:active #face-photo { transform: scale(0.97); }
+
+    /* Speech bubble */
+    #bubble {
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      transform-origin: bottom center;
+      background: #fff;
+      border: 3px solid #6c5ce7;
+      border-radius: 18px;
+      padding: 10px 18px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #4a3f8a;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(108,92,231,0.18);
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+      pointer-events: none;
+    }
+    #bubble.show { transform: translateX(-50%) scale(1); }
+
+    /* Bubble tail */
+    #bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 7px solid transparent;
+      border-top-color: #6c5ce7;
+    }
+    #bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: #fff;
+      z-index: 1;
+    }
+
+    #hint {
+      color: #888;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>You Can Do It! 🌟</h1>
+
+  <div id="upload-area">
+    <label id="upload-label" for="file-input">Upload Your Photo</label>
+    <input id="file-input" type="file" accept="image/*" />
+  </div>
+
+  <div id="photo-wrap">
+    <div id="bubble">You can do it! 💪</div>
+    <img id="face-photo" alt="Your face" />
+  </div>
+
+  <p id="hint" style="display:none;">Click the photo for encouragement!</p>
+
+  <script>
+    const fileInput = document.getElementById('file-input');
+    const photoWrap = document.getElementById('photo-wrap');
+    const facePhoto = document.getElementById('face-photo');
+    const bubble    = document.getElementById('bubble');
+    const hint      = document.getElementById('hint');
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      facePhoto.src = url;
+      photoWrap.style.display = 'block';
+      hint.style.display = 'block';
+    });
+
+    let timer;
+    photoWrap.addEventListener('click', () => {
+      bubble.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => bubble.classList.remove('show'), 2000);
+    });
+  </script>
+</body>
+</html>
